@@ -40,12 +40,12 @@ export default function Home() {
         <Toast message={error} type="error" onClose={() => setError(null)} />
 
         {/* Hero — dua kolom penuh lebar layar */}
-        <section className="grid lg:grid-cols-[1fr_440px] gap-12 lg:gap-16 px-6 lg:px-12 py-14 lg:py-20 max-w-[1600px] mx-auto items-start">
+        <section className="grid lg:grid-cols-[1fr_440px] gap-12 lg:gap-16 px-4 sm:px-6 lg:px-12 py-10 sm:py-14 lg:py-20 max-w-[1600px] mx-auto items-start">
           <div className="max-w-2xl">
             <p className="font-serif text-base italic text-accent-dim mb-3">
               Sebelum kamu tekan bagikan —
             </p>
-            <h1 className="font-serif text-5xl xl:text-6xl font-semibold leading-[1.05] text-ink tracking-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl xl:text-6xl font-semibold leading-[1.05] text-ink tracking-tight">
               Periksa berita ini dulu.
             </h1>
             <p className="mt-5 text-base text-ink-muted leading-relaxed max-w-lg">
