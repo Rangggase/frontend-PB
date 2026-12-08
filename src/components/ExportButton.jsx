@@ -17,6 +17,13 @@ export default function ExportButton({ targetRef, fileName = 'hasil-analisis', f
         backgroundColor: '#faf9f6',
         scale: 2,
         useCORS: true,
+        // Hasil ekspor selalu dirender pada lebar desktop (672px = max-w-2xl),
+        // supaya gambar/PDF dari HP tidak tampil sempit dan bertumpuk.
+        onclone: (doc, el) => {
+          el.style.width = '672px'
+          el.style.maxWidth = '672px'
+          el.style.boxSizing = 'border-box'
+        },
       })
 
       if (format === 'pdf') {
@@ -30,7 +37,8 @@ export default function ExportButton({ targetRef, fileName = 'hasil-analisis', f
           part.width = canvas.width
           part.height = s.sh
           part.getContext('2d').drawImage(canvas, 0, s.sy, canvas.width, s.sh, 0, 0, canvas.width, s.sh)
-          pdf.addImage(part.toDataURL('image/png'), 'PNG', margin, margin, s.dw, s.dh)
+          // JPEG jauh lebih kecil daripada PNG untuk halaman teks panjang
+          pdf.addImage(part.toDataURL('image/jpeg', 0.92), 'JPEG', margin, margin, s.dw, s.dh)
         })
         pdf.save(`${fileName}.pdf`)
       } else {

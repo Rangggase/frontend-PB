@@ -46,9 +46,10 @@ export default function ExplainabilityChart({ result }) {
       </ResponsiveContainer>
       <p className="text-center text-[11px] text-ink-soft">← condong Real &nbsp;|&nbsp; condong Fake →</p>
 
-      <details className="mt-2 text-xs">
-        <summary className="cursor-pointer text-accent">Lihat semua modul</summary>
-        <table className="mt-2 w-full text-left">
+      <div className="mt-4 text-xs">
+        <p className="font-medium text-ink mb-1">Rincian per modul</p>
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[360px] text-left">
           <thead>
             <tr className="text-ink-soft">
               <th className="py-1 pr-2 font-medium">Modul</th>
@@ -70,7 +71,8 @@ export default function ExplainabilityChart({ result }) {
             ))}
           </tbody>
         </table>
-      </details>
+        </div>
+      </div>
     </div>
   )
 }
