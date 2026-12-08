@@ -8,7 +8,7 @@ import { checkNews } from '../services/api'
 import Footer from '../components/Footer' // Mengambil dari file Footer terpisah
 
 const STATS = [
-  { value: '5', label: 'Modul dalam model hibrida' },
+  { value: '6', label: 'Modul dalam model hibrida' },
   { value: '2', label: 'Bahasa: Indonesia & Inggris' },
   { value: '±64%', label: 'Akurasi seimbang (teks saja)' },
 ]
