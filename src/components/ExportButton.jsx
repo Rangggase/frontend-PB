@@ -31,13 +31,25 @@ export default function ExportButton({ targetRef, fileName = 'hasil-analisis', f
         useCORS: true,
         // Hasil ekspor selalu dirender pada lebar desktop (672px = max-w-2xl),
         // supaya gambar/PDF dari HP tidak tampil sempit dan bertumpuk.
-        onclone: (doc, el) => {
-          const style = doc.createElement('style')
-          style.textContent = css
-          doc.head.appendChild(style)
+        onclone: async (doc, el) => {
           el.style.width = '672px'
           el.style.maxWidth = '672px'
           el.style.boxSizing = 'border-box'
+
+          const style = doc.createElement('style')
+          style.textContent = css
+          const styleLoaded = new Promise((resolve) => {
+            style.onload = style.onerror = resolve
+            setTimeout(resolve, 3000)
+          })
+          doc.head.appendChild(style)
+          await styleLoaded
+          // Font harus siap sebelum posisi teks diukur, kalau tidak jarak antarkata jadi tidak rata.
+          await Promise.allSettled(
+            [...document.fonts]
+              .filter((font) => font.status === 'loaded')
+              .map((font) => doc.fonts.load(`${font.weight} 16px "${font.family.replace(/"/g, '')}"`)),
+          )
         },
       })
 
