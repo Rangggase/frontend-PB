@@ -13,6 +13,18 @@ export default function ExportButton({ targetRef, fileName = 'hasil-analisis', f
     if (!targetRef.current) return
     setExporting(true)
     try {
+      // Di produksi CSS berupa berkas terpisah yang tidak sempat dimuat oleh salinan halaman
+      // buatan html2canvas (hasilnya polos tanpa styling), jadi aturannya ditanam langsung.
+      const css = [...document.styleSheets]
+        .flatMap((sheet) => {
+          try {
+            return [...sheet.cssRules].map((rule) => rule.cssText)
+          } catch {
+            return [] // stylesheet beda domain tidak bisa dibaca
+          }
+        })
+        .join('\n')
+
       const canvas = await html2canvas(targetRef.current, {
         backgroundColor: '#faf9f6',
         scale: 2,
@@ -20,6 +32,9 @@ export default function ExportButton({ targetRef, fileName = 'hasil-analisis', f
         // Hasil ekspor selalu dirender pada lebar desktop (672px = max-w-2xl),
         // supaya gambar/PDF dari HP tidak tampil sempit dan bertumpuk.
         onclone: (doc, el) => {
+          const style = doc.createElement('style')
+          style.textContent = css
+          doc.head.appendChild(style)
           el.style.width = '672px'
           el.style.maxWidth = '672px'
           el.style.boxSizing = 'border-box'
